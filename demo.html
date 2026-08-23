@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Engine | AgriAI Smart Irrigation System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Design System CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="home.html" class="brand-logo">
+                <img src="images/logo.png" alt="AgriAI Logo">
+                <span>AgriAI</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="demo.html" class="nav-link active">Demo Engine</a></li>
+                <li><a href="recommendation.html" class="nav-link">Recommendation</a></li>
+                <li><a href="analytics.html" class="nav-link">Analytics</a></li>
+                <li><a href="about.html" class="nav-link">About Project</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <button id="hamburger-btn" class="hamburger" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <aside id="mobile-sidebar" class="mobile-sidebar">
+        <div class="sidebar-header">
+            <div class="brand-logo">
+                <img src="images/logo.png" alt="AgriAI Logo">
+                <span>AgriAI</span>
+            </div>
+            <button id="close-sidebar-btn" class="close-sidebar"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="home.html" class="sidebar-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="demo.html" class="sidebar-link active"><i class="fas fa-sliders-h"></i> Demo Engine</a></li>
+            <li><a href="recommendation.html" class="sidebar-link"><i class="fas fa-brain"></i> Recommendation</a></li>
+            <li><a href="analytics.html" class="sidebar-link"><i class="fas fa-chart-line"></i> Analytics</a></li>
+            <li><a href="about.html" class="sidebar-link"><i class="fas fa-info-circle"></i> About Project</a></li>
+        </ul>
+        <button onclick="logout()" class="btn-logout btn-block" style="margin-top: 2rem;">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </aside>
+
+    <!-- Demo Section Header -->
+    <section style="padding: 3rem 0 1rem; background: var(--white); border-bottom: 1px solid #e2e8f0;">
+        <div class="container" style="text-align: center; max-width: 800px;">
+            <span class="section-tag"><i class="fas fa-microchip"></i> Interactive AI Input Form</span>
+            <h1 class="section-title">Farm Parameter Ingestion</h1>
+            <p class="section-desc">
+                Enter your agricultural field parameters below. All input fields directly mirror the 20 columns of our 10,000-row agricultural dataset.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Input Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <form id="irrigation-form">
+                
+                <div class="form-grid">
+                    
+                    <!-- SECTION A — FARM INFORMATION -->
+                    <div class="form-card">
+                        <div class="form-card-header">
+                            <div class="form-card-icon"><i class="fas fa-tractor"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.2rem;">SECTION A — FARM & CROP INFORMATION</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary);">Crop variety, growth phase & field dimensions</p>
+                            </div>
+                        </div>
+
+                        <!-- Crop Type -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Crop_Type"><i class="fas fa-seedling"></i> Crop Type</label>
+                            </div>
+                            <select id="Crop_Type" class="form-control" required>
+                                <option value="Wheat" selected>Wheat</option>
+                                <option value="Maize">Maize</option>
+                                <option value="Cotton">Cotton</option>
+                                <option value="Rice">Rice</option>
+                                <option value="Sugarcane">Sugarcane</option>
+                                <option value="Potato">Potato</option>
+                            </select>
+                        </div>
+
+                        <!-- Crop Growth Stage -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Crop_Growth_Stage"><i class="fas fa-spa"></i> Growth Stage</label>
+                            </div>
+                            <select id="Crop_Growth_Stage" class="form-control" required>
+                                <option value="Sowing">Sowing (Initial)</option>
+                                <option value="Vegetative" selected>Vegetative (Rapid Growth)</option>
+                                <option value="Flowering">Flowering (Critical Peak)</option>
+                                <option value="Harvest">Harvest (Maturation)</option>
+                            </select>
+                        </div>
+
+                        <!-- Season -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Season"><i class="fas fa-calendar-alt"></i> Season</label>
+                            </div>
+                            <select id="Season" class="form-control" required>
+                                <option value="Rabi" selected>Rabi (Winter / Spring)</option>
+                                <option value="Kharif">Kharif (Monsoon / Autumn)</option>
+                                <option value="Zaid">Zaid (Summer)</option>
+                            </select>
+                        </div>
+
+                        <!-- Region -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Region"><i class="fas fa-map-marker-alt"></i> Agro-Region</label>
+                            </div>
+                            <select id="Region" class="form-control" required>
+                                <option value="North" selected>North Zone</option>
+                                <option value="South">South Zone</option>
+                                <option value="East">East Zone</option>
+                                <option value="West">West Zone</option>
+                                <option value="Central">Central Zone</option>
+                            </select>
+                        </div>
+
+                        <!-- Field Area Slider -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Field_Area_hectare"><i class="fas fa-vector-square"></i> Field Area (Hectares)</label>
+                                <span id="val-Field_Area_hectare" class="value-badge">5.0 ha</span>
+                            </div>
+                            <input type="range" id="Field_Area_hectare" class="slider" min="0.3" max="15.0" step="0.1" value="5.0">
+                        </div>
+                    </div>
+
+                    <!-- SECTION B — ENVIRONMENT & WEATHER -->
+                    <div class="form-card">
+                        <div class="form-card-header">
+                            <div class="form-card-icon" style="background: var(--water-light); color: var(--water-blue);"><i class="fas fa-cloud-sun-rain"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.2rem;">SECTION B — ENVIRONMENT & WEATHER</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary);">Atmospheric conditions & precipitation metrics</p>
+                            </div>
+                        </div>
+
+                        <!-- Temperature Slider -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Temperature_C"><i class="fas fa-thermometer-half"></i> Temperature (°C)</label>
+                                <span id="val-Temperature_C" class="value-badge">28.0 °C</span>
+                            </div>
+                            <input type="range" id="Temperature_C" class="slider" min="12.0" max="42.0" step="0.5" value="28.0">
+                        </div>
+
+                        <!-- Humidity Slider -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Humidity"><i class="fas fa-tint"></i> Relative Humidity (%)</label>
+                                <span id="val-Humidity" class="value-badge">60 %</span>
+                            </div>
+                            <input type="range" id="Humidity" class="slider" min="25.0" max="95.0" step="1.0" value="60.0">
+                        </div>
+
+                        <!-- Rainfall Slider -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Rainfall_mm"><i class="fas fa-cloud-showers-heavy"></i> Seasonal Rainfall (mm)</label>
+                                <span id="val-Rainfall_mm" class="value-badge">800 mm</span>
+                            </div>
+                            <input type="range" id="Rainfall_mm" class="slider" min="0" max="2500" step="10" value="800">
+                        </div>
+
+                        <!-- Sunlight Hours Slider -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Sunlight_Hours"><i class="fas fa-sun"></i> Daily Sunlight (Hours)</label>
+                                <span id="val-Sunlight_Hours" class="value-badge">7.5 hrs</span>
+                            </div>
+                            <input type="range" id="Sunlight_Hours" class="slider" min="4.0" max="11.0" step="0.5" value="7.5">
+                        </div>
+
+                        <!-- Wind Speed Slider -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Wind_Speed_kmh"><i class="fas fa-wind"></i> Wind Speed (km/h)</label>
+                                <span id="val-Wind_Speed_kmh" class="value-badge">10.0 km/h</span>
+                            </div>
+                            <input type="range" id="Wind_Speed_kmh" class="slider" min="0.5" max="20.0" step="0.5" value="10.0">
+                        </div>
+                    </div>
+
+                    <!-- SECTION C — SOIL CONDITIONS -->
+                    <div class="form-card">
+                        <div class="form-card-header">
+                            <div class="form-card-icon" style="background: #fef3c7; color: #b45309;"><i class="fas fa-mountain"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.2rem;">SECTION C — SOIL CONDITIONS</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary);">Soil moisture, composition & chemical balance</p>
+                            </div>
+                        </div>
+
+                        <!-- Soil Type -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Soil_Type"><i class="fas fa-layer-group"></i> Soil Type</label>
+                            </div>
+                            <select id="Soil_Type" class="form-control" required>
+                                <option value="Loamy" selected>Loamy (Balanced Drainage)</option>
+                                <option value="Clay">Clay (High Water Retention)</option>
+                                <option value="Silt">Silt (Smooth & Fertile)</option>
+                                <option value="Sandy">Sandy (Fast Drainage)</option>
+                            </select>
+                        </div>
+
+                        <!-- Soil Moisture Slider -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Soil_Moisture">
+                                    <i class="fas fa-water"></i> Current Soil Moisture (%)
+                                    <i class="fas fa-info-circle tooltip-icon" title="Volumetric water content in root zone."></i>
+                                </label>
+                                <span id="val-Soil_Moisture" class="value-badge" style="background: #dbeafe; color: #1e40af;">25.0 %</span>
+                            </div>
+                            <input type="range" id="Soil_Moisture" class="slider" min="8.0" max="65.0" step="0.5" value="25.0">
+                        </div>
+
+                        <!-- Soil pH Slider -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Soil_pH">
+                                    <i class="fas fa-flask"></i> Soil pH Level
+                                    <i class="fas fa-info-circle tooltip-icon" title="Acidity/Alkalinity level. Optimal crops range 6.0 - 7.5."></i>
+                                </label>
+                                <span id="val-Soil_pH" class="value-badge">6.5</span>
+                            </div>
+                            <input type="range" id="Soil_pH" class="slider" min="4.8" max="8.2" step="0.1" value="6.5">
+                        </div>
+
+                        <!-- Organic Carbon Slider -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Organic_Carbon">
+                                    <i class="fas fa-leaf"></i> Organic Carbon (%)
+                                    <i class="fas fa-info-circle tooltip-icon" title="Soil organic matter content reflecting fertility."></i>
+                                </label>
+                                <span id="val-Organic_Carbon" class="value-badge">0.95 %</span>
+                            </div>
+                            <input type="range" id="Organic_Carbon" class="slider" min="0.30" max="1.60" step="0.05" value="0.95">
+                        </div>
+
+                        <!-- Electrical Conductivity Slider -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Electrical_Conductivity">
+                                    <i class="fas fa-bolt"></i> Electrical Conductivity (dS/m)
+                                    <i class="fas fa-info-circle tooltip-icon" title="Soil salinity measurement. Ideal < 2.5 dS/m."></i>
+                                </label>
+                                <span id="val-Electrical_Conductivity" class="value-badge">1.8 dS/m</span>
+                            </div>
+                            <input type="range" id="Electrical_Conductivity" class="slider" min="0.10" max="3.50" step="0.1" value="1.8">
+                        </div>
+                    </div>
+
+                    <!-- SECTION D — IRRIGATION HISTORY -->
+                    <div class="form-card">
+                        <div class="form-card-header">
+                            <div class="form-card-icon" style="background: #e0e7ff; color: #4338ca;"><i class="fas fa-history"></i></div>
+                            <div>
+                                <h3 style="font-size: 1.2rem;">SECTION D — IRRIGATION HISTORY</h3>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary);">Methods, sources & previous application depth</p>
+                            </div>
+                        </div>
+
+                        <!-- Irrigation Type -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Irrigation_Type"><i class="fas fa-shower"></i> Irrigation Method</label>
+                            </div>
+                            <select id="Irrigation_Type" class="form-control" required>
+                                <option value="Drip" selected>Drip Irrigation (High Efficiency)</option>
+                                <option value="Sprinkler">Sprinkler System (Medium Efficiency)</option>
+                                <option value="Canal">Canal Irrigation (Surface Flood)</option>
+                                <option value="Rainfed">Rainfed (Natural Precipitation)</option>
+                            </select>
+                        </div>
+
+                        <!-- Water Source -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Water_Source"><i class="fas fa-faucet"></i> Water Source</label>
+                            </div>
+                            <select id="Water_Source" class="form-control" required>
+                                <option value="Groundwater" selected>Groundwater (Tube Well)</option>
+                                <option value="Canal">Canal Water Network</option>
+                                <option value="Reservoir">Farm Reservoir / Pond</option>
+                                <option value="Rainwater">Harvested Rainwater</option>
+                            </select>
+                        </div>
+
+                        <!-- Mulching Used -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Mulching_Used">
+                                    <i class="fas fa-shield-alt"></i> Mulching Applied?
+                                    <i class="fas fa-info-circle tooltip-icon" title="Plastic or organic soil cover reducing moisture evaporation."></i>
+                                </label>
+                            </div>
+                            <select id="Mulching_Used" class="form-control" required>
+                                <option value="No" selected>No Mulching</option>
+                                <option value="Yes">Yes (Organic / Plastic Cover)</option>
+                            </select>
+                        </div>
+
+                        <!-- Previous Irrigation Slider -->
+                        <div class="form-group">
+                            <div class="form-label-row">
+                                <label class="form-label" for="Previous_Irrigation_mm"><i class="fas fa-hand-holding-water"></i> Previous Irrigation (mm)</label>
+                                <span id="val-Previous_Irrigation_mm" class="value-badge">40.0 mm</span>
+                            </div>
+                            <input type="range" id="Previous_Irrigation_mm" class="slider" min="0.0" max="120.0" step="1.0" value="40.0">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Form Action Buttons -->
+                <div style="margin-top: 3rem; text-align: center; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+                    <button type="submit" class="btn btn-primary" style="padding: 1.1rem 3rem; font-size: 1.15rem; border-radius: 30px;">
+                        <i class="fas fa-brain"></i> Analyze My Farm
+                    </button>
+                    <button type="button" onclick="resetForm()" class="btn btn-secondary" style="padding: 1.1rem 2rem; font-size: 1.05rem; border-radius: 30px;">
+                        <i class="fas fa-redo-alt"></i> Reset Form
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- Multi-Step Analysis Loading Modal -->
+    <div id="analysis-modal" class="modal-overlay">
+        <div class="analysis-card">
+            <div class="spinner-ring"></div>
+            <h3 style="font-size: 1.4rem; color: var(--dark-green); margin-bottom: 0.5rem;">AgriAI Engine at Work</h3>
+            <p id="analysis-status-text" class="analysis-status">Ingesting field parameters...</p>
+            
+            <div class="progress-bar-container">
+                <div id="analysis-progress-bar" class="progress-bar-fill"></div>
+            </div>
+            
+            <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 1.2rem;">
+                Comparing current values with 10,000 dataset historical field patterns...
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2026 AgriAI Smart Irrigation Project. All Rights Reserved. Demo Engine Interface.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Central JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>

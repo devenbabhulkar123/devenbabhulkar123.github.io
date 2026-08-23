@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Project | AgriAI Smart Irrigation System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Design System CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="home.html" class="brand-logo">
+                <img src="images/logo.png" alt="AgriAI Logo">
+                <span>AgriAI</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="demo.html" class="nav-link">Demo Engine</a></li>
+                <li><a href="recommendation.html" class="nav-link">Recommendation</a></li>
+                <li><a href="analytics.html" class="nav-link">Analytics</a></li>
+                <li><a href="about.html" class="nav-link active">About Project</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <button id="hamburger-btn" class="hamburger" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <aside id="mobile-sidebar" class="mobile-sidebar">
+        <div class="sidebar-header">
+            <div class="brand-logo">
+                <img src="images/logo.png" alt="AgriAI Logo">
+                <span>AgriAI</span>
+            </div>
+            <button id="close-sidebar-btn" class="close-sidebar"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="home.html" class="sidebar-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="demo.html" class="sidebar-link"><i class="fas fa-sliders-h"></i> Demo Engine</a></li>
+            <li><a href="recommendation.html" class="sidebar-link"><i class="fas fa-brain"></i> Recommendation</a></li>
+            <li><a href="analytics.html" class="sidebar-link"><i class="fas fa-chart-line"></i> Analytics</a></li>
+            <li><a href="about.html" class="sidebar-link active"><i class="fas fa-info-circle"></i> About Project</a></li>
+        </ul>
+        <button onclick="logout()" class="btn-logout btn-block" style="margin-top: 2rem;">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </aside>
+
+    <!-- About Header -->
+    <section style="padding: 4rem 0 2rem; background: var(--white); border-bottom: 1px solid #e2e8f0;">
+        <div class="container" style="text-align: center; max-width: 800px;">
+            <span class="section-tag"><i class="fas fa-info-circle"></i> Technical Documentation</span>
+            <h1 class="section-title">About AgriAI Smart Irrigation</h1>
+            <p class="section-desc">
+                An easy-to-understand, dataset-driven AI software prototype built for college hackathons to demonstrate data-backed precision agriculture.
+            </p>
+        </div>
+    </section>
+
+    <!-- Project Overview & Dataset Information -->
+    <section style="padding: 4rem 0; background: var(--background);">
+        <div class="container">
+            
+            <div class="grid-2" style="margin-bottom: 3rem;">
+                
+                <!-- Project Mission -->
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3 class="card-title">Project Mission & Objectives</h3>
+                    <p class="card-text" style="margin-bottom: 1rem;">
+                        Our objective is to solve the widespread issue of over- and under-irrigation in farming by replacing guesswork with data-backed artificial intelligence recommendations.
+                    </p>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.92rem; color: var(--text-secondary);">
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary-green);"></i> Eliminate water & electricity wastage</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary-green);"></i> Optimize root-zone soil moisture per crop type</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--secondary-green);"></i> Maximize crop yield and soil preservation</li>
+                    </ul>
+                </div>
+
+                <!-- Dataset Specifications -->
+                <div class="card">
+                    <div class="card-icon blue"><i class="fas fa-database"></i></div>
+                    <h3 class="card-title">Dataset Breakdown (10,000 Records)</h3>
+                    <p class="card-text" style="margin-bottom: 1rem;">
+                        Built upon an extensive dataset (<code>irrigation_dataset.csv</code>) featuring 20 actual parameters:
+                    </p>
+                    <div style="font-size: 0.85rem; background: var(--white); padding: 0.8rem; border-radius: 8px; border: 1px solid #cbd5e1; font-family: monospace;">
+                        Categorical: Soil_Type, Crop_Type, Crop_Growth_Stage, Season, Irrigation_Type, Water_Source, Mulching_Used, Region, Irrigation_Need (Target)<br><br>
+                        Numerical: Soil_pH, Soil_Moisture, Organic_Carbon, Electrical_Conductivity, Temperature_C, Humidity, Rainfall_mm, Sunlight_Hours, Wind_Speed_kmh, Field_Area_hectare, Previous_Irrigation_mm
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Future Scope Grid -->
+            <div class="card" style="margin-bottom: 3rem;">
+                <h2 style="font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--dark-green); display: flex; align-items: center; gap: 0.6rem;">
+                    <i class="fas fa-rocket" style="color: var(--secondary-green);"></i> Future Roadmap & Hardware Integration
+                </h2>
+                <div class="grid-3">
+                    <div style="background: var(--background); padding: 1.2rem; border-radius: 10px;">
+                        <h4 style="color: var(--primary-green); margin-bottom: 0.4rem;"><i class="fas fa-microchip"></i> IoT Soil Sensors</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">Direct integration with ESP32 / Arduino capacitive soil moisture probes for real-time telemetry.</p>
+                    </div>
+
+                    <div style="background: var(--background); padding: 1.2rem; border-radius: 10px;">
+                        <h4 style="color: var(--water-blue); margin-bottom: 0.4rem;"><i class="fas fa-cloud-sun"></i> Live Weather API</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">Automated hyper-local rainfall forecasting using OpenWeatherMap API integrations.</p>
+                    </div>
+
+                    <div style="background: var(--background); padding: 1.2rem; border-radius: 10px;">
+                        <h4 style="color: #f59e0b; margin-bottom: 0.4rem;"><i class="fas fa-satellite"></i> Satellite NDVI</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">Sentinel-2 & Landsat satellite imagery for field-wide crop stress mapping.</p>
+                    </div>
+
+                    <div style="background: var(--background); padding: 1.2rem; border-radius: 10px;">
+                        <h4 style="color: #8b5cf6; margin-bottom: 0.4rem;"><i class="fas fa-mobile-alt"></i> Mobile App & Voice</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">Voice-activated Multilingual Assistant for regional farmer accessibility.</p>
+                    </div>
+
+                    <div style="background: var(--background); padding: 1.2rem; border-radius: 10px;">
+                        <h4 style="color: #ef4444; margin-bottom: 0.4rem;"><i class="fas fa-toggle-on"></i> Automated Solenoid Valves</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">Automatic relay-controlled water pump triggering without manual intervention.</p>
+                    </div>
+
+                    <div style="background: var(--background); padding: 1.2rem; border-radius: 10px;">
+                        <h4 style="color: var(--secondary-green); margin-bottom: 0.4rem;"><i class="fab fa-whatsapp"></i> WhatsApp & SMS Alerts</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">Instant notification alerts sent directly to farmer mobile phones before irrigation cycles.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hackathon Team Section -->
+            <div class="card" style="text-align: center;">
+                <h2 style="font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--dark-green);">
+                    <i class="fas fa-users" style="color: var(--primary-green);"></i> Hackathon Innovation Team
+                </h2>
+                <div style="display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--light-green); color: var(--primary-green); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 0.8rem; border: 2px solid var(--secondary-green);">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h4 style="font-size: 1.1rem;">Full-Stack & ML Team</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Hackathon Prototyping Engineers</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2026 AgriAI Smart Irrigation Project. Technical About & Documentation.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Central JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>

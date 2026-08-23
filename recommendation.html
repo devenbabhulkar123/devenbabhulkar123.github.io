@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendation | AgriAI Smart Irrigation System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Design System CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="home.html" class="brand-logo">
+                <img src="images/logo.png" alt="AgriAI Logo">
+                <span>AgriAI</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="demo.html" class="nav-link">Demo Engine</a></li>
+                <li><a href="recommendation.html" class="nav-link active">Recommendation</a></li>
+                <li><a href="analytics.html" class="nav-link">Analytics</a></li>
+                <li><a href="about.html" class="nav-link">About Project</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <button id="hamburger-btn" class="hamburger" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <aside id="mobile-sidebar" class="mobile-sidebar">
+        <div class="sidebar-header">
+            <div class="brand-logo">
+                <img src="images/logo.png" alt="AgriAI Logo">
+                <span>AgriAI</span>
+            </div>
+            <button id="close-sidebar-btn" class="close-sidebar"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="home.html" class="sidebar-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="demo.html" class="sidebar-link"><i class="fas fa-sliders-h"></i> Demo Engine</a></li>
+            <li><a href="recommendation.html" class="sidebar-link active"><i class="sidebar-link active"><i class="fas fa-brain"></i> Recommendation</a></li>
+            <li><a href="analytics.html" class="sidebar-link"><i class="fas fa-chart-line"></i> Analytics</a></li>
+            <li><a href="about.html" class="sidebar-link"><i class="fas fa-info-circle"></i> About Project</a></li>
+        </ul>
+        <button onclick="logout()" class="btn-logout btn-block" style="margin-top: 2rem;">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </aside>
+
+    <div class="container">
+        
+        <!-- Big AI Recommendation Banner -->
+        <div id="rec-banner" class="rec-header-banner rec-banner-medium">
+            <div class="rec-title-group">
+                <span style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.9; font-weight: 700;">
+                    <i class="fas fa-robot"></i> AI/ML Prototype Recommendation
+                </span>
+                <h1 id="rec-need-title">MEDIUM IRRIGATION REQUIRED</h1>
+                <p id="rec-need-desc" class="rec-subtitle">
+                    Moderate water application recommended to maintain optimal root zone moisture.
+                </p>
+                <div id="rec-crop-summary" style="margin-top: 0.8rem; font-size: 0.92rem; font-weight: 600; opacity: 0.95;">
+                    Wheat (Vegetative stage) • 5.0 Ha • Loamy Soil
+                </div>
+            </div>
+            <div>
+                <i class="fas fa-tint" style="font-size: 4.5rem; opacity: 0.35;"></i>
+            </div>
+        </div>
+
+        <!-- Metric Dashboard Grid -->
+        <div class="dashboard-grid">
+            
+            <!-- Water Requirement -->
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>RECOMMENDED WATER</span>
+                    <i class="fas fa-faucet" style="color: var(--water-blue);"></i>
+                </div>
+                <div id="stat-water-req" class="stat-value">420 L</div>
+                <div class="stat-footer" style="color: var(--water-blue);">
+                    <i class="fas fa-info-circle"></i> Computed for field area & crop coeff.
+                </div>
+            </div>
+
+            <!-- Best Irrigation Time -->
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>BEST TIME SLOT</span>
+                    <i class="fas fa-clock" style="color: #f59e0b;"></i>
+                </div>
+                <div id="stat-best-time" class="stat-value" style="font-size: 1.5rem;">06:00 AM</div>
+                <div class="stat-footer" style="color: #f59e0b;">
+                    <i class="fas fa-sun"></i> Minimizes thermal evaporation loss
+                </div>
+            </div>
+
+            <!-- Farm Health Score -->
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>FARM HEALTH SCORE</span>
+                    <i class="fas fa-heartbeat" style="color: var(--secondary-green);"></i>
+                </div>
+                <div id="stat-farm-health" class="stat-value">87%</div>
+                <div class="stat-footer">
+                    <i class="fas fa-check"></i> Good soil moisture & pH balance
+                </div>
+            </div>
+
+            <!-- Water Saved -->
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>ESTIMATED WATER SAVED</span>
+                    <i class="fas fa-hand-holding-water" style="color: #0284c7;"></i>
+                </div>
+                <div id="stat-water-saved" class="stat-value" style="font-size: 1.7rem;">180 L (30%)</div>
+                <div class="stat-footer" style="color: #0284c7;">
+                    <i class="fas fa-arrow-down"></i> Saved vs traditional fixed schedule
+                </div>
+            </div>
+
+            <!-- AI Model Confidence -->
+            <div class="stat-card">
+                <div class="stat-header">
+                    <span>MODEL CONFIDENCE</span>
+                    <i class="fas fa-shield-alt" style="color: #8b5cf6;"></i>
+                </div>
+                <div id="stat-confidence" class="stat-value">96.4%</div>
+                <div class="stat-footer" style="color: #8b5cf6;">
+                    <i class="fas fa-microchip"></i> Match with 10,000 dataset rows
+                </div>
+            </div>
+
+        </div>
+
+        <!-- AI Explanation Section -->
+        <div class="explanation-card">
+            <h2 style="font-size: 1.5rem; display: flex; align-items: center; gap: 0.6rem; color: var(--dark-green);">
+                <i class="fas fa-brain" style="color: var(--secondary-green);"></i> Why this recommendation?
+            </h2>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.4rem;">
+                Transparent reasoning behind the AI/ML prototype decision based on your agricultural parameters:
+            </p>
+
+            <ul id="explanation-list" class="explanation-list">
+                <li class="explanation-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Soil moisture level is below optimal root zone target for current crop growth stage.</span>
+                </li>
+                <li class="explanation-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Ambient temperature and sun hours increase field evapotranspiration rate.</span>
+                </li>
+                <li class="explanation-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Seasonal rainfall forecast is insufficient to cover total crop water requirement.</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Call to Actions -->
+        <div style="text-align: center; margin-bottom: 5rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+            <a href="demo.html" class="btn btn-primary" style="padding: 1rem 2.2rem;">
+                <i class="fas fa-sliders-h"></i> Re-Analyze Different Farm
+            </a>
+            <a href="analytics.html" class="btn btn-blue" style="padding: 1rem 2.2rem;">
+                <i class="fas fa-chart-line"></i> View Historical Analytics
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2026 AgriAI Smart Irrigation Project. AI Decision Support Dashboard.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Central JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>

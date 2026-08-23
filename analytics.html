@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | AgriAI Smart Irrigation System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Design System CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="home.html" class="brand-logo">
+                <img src="images/logo.png" alt="AgriAI Logo">
+                <span>AgriAI</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="home.html" class="nav-link">Home</a></li>
+                <li><a href="demo.html" class="nav-link">Demo Engine</a></li>
+                <li><a href="recommendation.html" class="nav-link">Recommendation</a></li>
+                <li><a href="analytics.html" class="nav-link active">Analytics</a></li>
+                <li><a href="about.html" class="nav-link">About Project</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button onclick="logout()" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <button id="hamburger-btn" class="hamburger" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <aside id="mobile-sidebar" class="mobile-sidebar">
+        <div class="sidebar-header">
+            <div class="brand-logo">
+                <img src="images/logo.png" alt="AgriAI Logo">
+                <span>AgriAI</span>
+            </div>
+            <button id="close-sidebar-btn" class="close-sidebar"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="home.html" class="sidebar-link"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="demo.html" class="sidebar-link"><i class="fas fa-sliders-h"></i> Demo Engine</a></li>
+            <li><a href="recommendation.html" class="sidebar-link"><i class="fas fa-brain"></i> Recommendation</a></li>
+            <li><a href="analytics.html" class="sidebar-link active"><i class="fas fa-chart-line"></i> Analytics</a></li>
+            <li><a href="about.html" class="sidebar-link"><i class="fas fa-info-circle"></i> About Project</a></li>
+        </ul>
+        <button onclick="logout()" class="btn-logout btn-block" style="margin-top: 2rem;">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </aside>
+
+    <!-- Analytics Banner -->
+    <section style="padding: 3rem 0 1.5rem; background: var(--white); border-bottom: 1px solid #e2e8f0;">
+        <div class="container" style="text-align: center; max-width: 800px;">
+            <span class="section-tag"><i class="fas fa-chart-line"></i> Performance & Insights</span>
+            <h1 class="section-title">Agricultural Analytics Dashboard</h1>
+            <p class="section-desc">
+                Visual analysis of water conservation, soil moisture distributions, and historical prediction evaluations across dataset parameters.
+            </p>
+        </div>
+    </section>
+
+    <!-- Charts Grid Section -->
+    <section style="padding: 3rem 0;">
+        <div class="container">
+            
+            <div class="analytics-grid">
+                
+                <!-- Chart 1: Water Usage Trend -->
+                <div class="chart-card">
+                    <h3><i class="fas fa-tint" style="color: var(--water-blue);"></i> Water Consumption Comparison</h3>
+                    <div class="chart-container">
+                        <canvas id="waterUsageChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Soil Moisture by Crop Type -->
+                <div class="chart-card">
+                    <h3><i class="fas fa-seedling" style="color: var(--secondary-green);"></i> Avg Soil Moisture by Crop</h3>
+                    <div class="chart-container">
+                        <canvas id="moistureCropChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 3: Recommendation Distribution -->
+                <div class="chart-card">
+                    <h3><i class="fas fa-pie-chart" style="color: #f59e0b;"></i> Dataset Recommendation Breakdown</h3>
+                    <div class="chart-container">
+                        <canvas id="recommendationDistChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 4: Farm Health Distribution -->
+                <div class="chart-card">
+                    <h3><i class="fas fa-heartbeat" style="color: var(--primary-green);"></i> Farm Health Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="farmHealthChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Historical Prediction Log Table -->
+            <div class="table-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                    <div>
+                        <h2 style="font-size: 1.3rem;"><i class="fas fa-history" style="color: var(--primary-green);"></i> Recent Prediction History</h2>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">Logged evaluation history stored in local session</p>
+                    </div>
+                    <a href="demo.html" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> New Farm Evaluation</a>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Evaluation Date</th>
+                            <th>Crop Type</th>
+                            <th>Soil Moisture</th>
+                            <th>Temperature</th>
+                            <th>Rainfall</th>
+                            <th>AI Recommendation</th>
+                            <th>Water Required</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                        <!-- Populated dynamically via script.js -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2026 AgriAI Smart Irrigation Project. Analytics & Visualization Dashboard.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Central JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
